@@ -909,11 +909,26 @@ function initDarkMode() {
 }
 
 /* ── INIT ── */
+function initOwnerMode() {
+  let presses = [], LIMIT = 3, WINDOW = 1000;
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'e' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const now = Date.now();
+    presses = presses.filter(t => now - t < WINDOW);
+    presses.push(now);
+    if (presses.length >= LIMIT) {
+      presses = [];
+      document.getElementById('edit-fab-wrap').classList.toggle('owner-visible');
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   render();
   initResumeImport();
   initParticleCanvas();
   initCareerBar();
   initScrollProgress();
+  initOwnerMode();
   initDarkMode();
 });

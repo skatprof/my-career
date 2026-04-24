@@ -853,12 +853,13 @@ body.edit-mode .editable-dyn:focus { outline-style: solid; }
 #edit-fab-wrap {
   position: fixed;
   bottom: 28px; right: 28px;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
   z-index: 199;
 }
+#edit-fab-wrap.owner-visible { display: flex; }
 #edit-fab {
   display: flex;
   align-items: center;
